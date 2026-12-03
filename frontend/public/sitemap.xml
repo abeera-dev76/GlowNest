@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Static fallback sitemap. Once your production domain is configured,
+  serve the dynamic XML sitemap from GET /sitemap.xml on the backend
+  or update base URLs with your verified production domain.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/blog</loc></url>
+  <url><loc>/category/beauty-skincare</loc></url>
+  <url><loc>/category/haircare</loc></url>
+  <url><loc>/category/makeup</loc></url>
+  <url><loc>/category/fashion</loc></url>
+  <url><loc>/category/self-care</loc></url>
+  <url><loc>/category/lifestyle-wellness</loc></url>
+  <url><loc>/about</loc></url>
+  <url><loc>/contact</loc></url>
+  <url><loc>/privacy-policy</loc></url>
+  <url><loc>/terms-and-conditions</loc></url>
+  <url><loc>/disclaimer</loc></url>
+  <url><loc>/sitemap</loc></url>
+</urlset>

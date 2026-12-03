@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="GlowNest Editorial Illustration">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9F5"/>
+      <stop offset="55%" stop-color="#F8EDEF"/>
+      <stop offset="100%" stop-color="#EFE0E5"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#A66B83" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#A66B83" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <path d="M250 520 V260 C250 177 317 110 400 110 C483 110 550 177 550 260 V520 Z" fill="url(#arch)" stroke="#A66B83" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="400" cy="240" r="64" fill="none" stroke="#A66B83" stroke-opacity="0.35" stroke-width="1.5"/>
+  <path d="M400 192 C412 222 418 232 448 240 C418 248 412 258 400 288 C388 258 382 248 352 240 C382 232 388 222 400 192 Z" fill="#A66B83" fill-opacity="0.45"/>
+  <text x="400" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#292329" letter-spacing="2">GlowNest</text>
+  <text x="400" y="420" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#A66B83" letter-spacing="4">BEAUTY &amp; LIFESTYLE</text>
+</svg>
