@@ -3,7 +3,7 @@ import Category from '../models/Category.js';
 
 export async function getPublicCategories(req, res, next) {
   try {
-    const categories = await Category.find().sort({ name: 1 });
+    const categories = await Category.find({ isActive: { $ne: false } }).sort({ name: 1 });
     return res.status(200).json({ categories });
   } catch (err) {
     return next(err);
@@ -38,6 +38,7 @@ export async function getAdminCategories(req, res, next) {
         slug: obj.slug,
         description: obj.description,
         image: obj.image,
+        isActive: obj.isActive !== false,
         totalArticles: stats.totalArticles,
         publishedArticles: stats.publishedArticles,
         createdAt: obj.createdAt,
@@ -53,7 +54,7 @@ export async function getAdminCategories(req, res, next) {
 
 export async function createCategory(req, res, next) {
   try {
-    const { name, slug, description = '', image = '' } = req.body;
+    const { name, slug, description = '', image = '', isActive = true } = req.body;
     const normalizedSlug = slug.toLowerCase().trim();
 
     const existing = await Category.findOne({
@@ -68,6 +69,7 @@ export async function createCategory(req, res, next) {
       slug: normalizedSlug,
       description: description.trim(),
       image: image.trim(),
+      isActive: Boolean(isActive),
     });
 
     return res.status(201).json({
@@ -77,6 +79,7 @@ export async function createCategory(req, res, next) {
         slug: created.slug,
         description: created.description,
         image: created.image,
+        isActive: created.isActive,
         totalArticles: 0,
         publishedArticles: 0,
         createdAt: created.createdAt,
@@ -96,12 +99,13 @@ export async function updateCategory(req, res, next) {
     }
 
     const oldSlug = category.slug;
-    const { name, slug, description, image } = req.body;
+    const { name, slug, description, image, isActive } = req.body;
 
     if (name !== undefined) category.name = name.trim();
     if (slug !== undefined) category.slug = slug.toLowerCase().trim();
     if (description !== undefined) category.description = description.trim();
     if (image !== undefined) category.image = image.trim();
+    if (isActive !== undefined) category.isActive = Boolean(isActive);
 
     await category.save();
 
@@ -116,6 +120,7 @@ export async function updateCategory(req, res, next) {
         slug: category.slug,
         description: category.description,
         image: category.image,
+        isActive: category.isActive,
         createdAt: category.createdAt,
         updatedAt: category.updatedAt,
       },

@@ -15,6 +15,7 @@ const EMPTY_FORM = {
   slug: '',
   description: '',
   image: '',
+  isActive: true,
 };
 
 function slugify(text) {
@@ -60,6 +61,7 @@ export default function AdminCategoriesPage() {
       slug: (form.slug || slugify(form.name)).trim(),
       description: form.description.trim(),
       image: form.image.trim(),
+      isActive: form.isActive,
     };
     try {
       if (form.id) {
@@ -160,12 +162,23 @@ export default function AdminCategoriesPage() {
             onChange={(e) => setForm({ ...form, description: e.target.value })}
             className="w-full rounded-xl border border-[#A66B83]/20 px-4 py-2.5 text-sm"
           />
-          <button
-            type="submit"
-            className="rounded-full bg-[#A66B83] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#8C556B] cursor-pointer"
-          >
-            {form.id ? 'Update Category' : 'Save Category'}
-          </button>
+          <label className="inline-flex items-center gap-2 text-xs font-medium text-[#292329] cursor-pointer">
+            <input
+              type="checkbox"
+              checked={form.isActive}
+              onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
+              className="rounded border-[#A66B83]/40 text-[#A66B83]"
+            />
+            <span>Active (visible in public Blog dropdown)</span>
+          </label>
+          <div className="block">
+            <button
+              type="submit"
+              className="rounded-full bg-[#A66B83] px-6 py-2.5 text-xs font-semibold text-white hover:bg-[#8C556B] cursor-pointer"
+            >
+              {form.id ? 'Update Category' : 'Save Category'}
+            </button>
+          </div>
         </form>
       )}
 
@@ -195,6 +208,7 @@ export default function AdminCategoriesPage() {
                   <th className="py-3.5 px-5">Name</th>
                   <th className="py-3.5 px-4">Slug</th>
                   <th className="py-3.5 px-4">Articles</th>
+                  <th className="py-3.5 px-4">Status</th>
                   <th className="py-3.5 px-5 text-right">Action</th>
                 </tr>
               </thead>
@@ -205,6 +219,27 @@ export default function AdminCategoriesPage() {
                     <td className="py-3.5 px-4 text-xs text-[#6B5E68]">/{c.slug}</td>
                     <td className="py-3.5 px-4 text-xs text-[#6B5E68]">
                       {c.publishedArticles} published / {c.totalArticles} total
+                    </td>
+                    <td className="py-3.5 px-4 whitespace-nowrap">
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          setError('');
+                          try {
+                            await updateAdminCategory(c.id, { isActive: c.isActive === false });
+                            await loadCategories();
+                          } catch (err) {
+                            setError(err.message);
+                          }
+                        }}
+                        className={`rounded-full border px-3 py-0.5 text-[11px] font-semibold cursor-pointer ${
+                          c.isActive !== false
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-stone-100 text-stone-600 border-stone-200'
+                        }`}
+                      >
+                        {c.isActive !== false ? 'Active' : 'Inactive'}
+                      </button>
                     </td>
                     <td className="py-3.5 px-5 text-right whitespace-nowrap">
                       <div className="inline-flex items-center gap-1">
@@ -217,6 +252,7 @@ export default function AdminCategoriesPage() {
                               slug: c.slug,
                               description: c.description || '',
                               image: c.image || '',
+                              isActive: c.isActive !== false,
                             });
                             setShowForm(true);
                           }}

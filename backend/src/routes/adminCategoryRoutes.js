@@ -26,6 +26,7 @@ router.post(
       .withMessage('Category slug must contain only lowercase letters, numbers, and hyphens.'),
     body('description').optional().trim().isLength({ max: 300 }),
     body('image').optional({ checkFalsy: true }).isURL({ protocols: ['http', 'https'] }).withMessage('Image must be a valid URL.'),
+    body('isActive').optional().isBoolean().withMessage('isActive must be a boolean.'),
   ],
   handleValidationErrors,
   createCategory
@@ -40,6 +41,7 @@ router.put(
     body('slug').optional().trim().matches(/^[a-z0-9-]+$/),
     body('description').optional().trim().isLength({ max: 300 }),
     body('image').optional({ checkFalsy: true }).isURL({ protocols: ['http', 'https'] }),
+    body('isActive').optional().isBoolean(),
   ],
   handleValidationErrors,
   updateCategory
